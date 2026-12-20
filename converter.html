@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="uz" data-theme="dark">
+<html lang="uz" data-theme="dark" data-pal="ocean">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#16131f">
   <link rel="icon" href="https://api.iconify.design/fluent-emoji-flat:currency-exchange.svg">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/css-doodle@0/css-doodle.min.js" defer></script>
-  <title>Konvertor: valyutani hisoblash</title>
+  <title>Konvertor</title>
   <meta name="description" content="Valyuta konvertori: miqdorni kiriting, valyutalarni tanlang va natijani darhol ko'ring.">
 </head>
 <body data-page="converter">
@@ -20,48 +19,56 @@
   </css-doodle></div>
   <div class="wrap">
     <nav class="nav">
-      <a class="back" href="index.html" data-icon="back">Bosh sahifa</a>
-      <button id="themeBtn" class="ghost" type="button"></button>
+      <a class="back" href="index.html" data-icon="back"> <span data-i18n="back"></span></a>
+      <div class="tools">
+        <div class="pal" role="group" aria-label="Palette">
+          <button type="button" data-pal="ocean" aria-label="Ocean" style="background:linear-gradient(135deg,#0d1b22 50%,#7fe0d0 50%)"></button>
+          <button type="button" data-pal="graphite" aria-label="Graphite" style="background:linear-gradient(135deg,#17171a 50%,#c9b8ff 50%)"></button>
+          <button type="button" data-pal="plum" aria-label="Plum" style="background:linear-gradient(135deg,#16131f 50%,#b8a4ff 50%)"></button>
+        </div>
+        <select id="langSel" class="ghost" aria-label="Til / Язык / Language"><option value="uz">O'zbekcha so'm</option><option value="ru">Русский ₽</option><option value="en">English $</option></select>
+        <button id="themeBtn" class="ghost" type="button"></button>
+      </div>
     </nav>
-    <header><h1>Valyuta konvertori</h1><p id="status" class="status">Kurslar yuklanmoqda…</p></header>
+    <header><h1 data-i18n="h1"></h1><p id="status" class="status"></p></header>
     <div class="layout">
       <div>
         <section class="panel" id="card">
-          <label for="amount">Miqdor</label>
+          <label for="amount" data-i18n="amount"></label>
           <input type="text" id="amount" inputmode="decimal" value="100" autocomplete="off">
           <div class="row">
-            <div class="col"><label for="from">Qaysi valyutadan</label><select id="from"></select></div>
-            <button id="swapBtn" class="swap" type="button" aria-label="Valyutalarni almashtirish" data-icon="swap"></button>
-            <div class="col"><label for="to">Qaysi valyutaga</label><select id="to"></select></div>
+            <div class="col"><label for="from" data-i18n="from"></label><select id="from"></select></div>
+            <button id="swapBtn" class="swap" type="button" data-aria="swap" data-icon="swap"></button>
+            <div class="col"><label for="to" data-i18n="to"></label><select id="to"></select></div>
           </div>
           <div class="result-box" aria-live="polite">
             <small id="resFrom"></small>
             <div id="result" class="big">—</div>
             <div id="rateInfo" class="rate"></div>
             <div class="actions">
-              <button id="copyBtn" class="ghost" type="button" data-icon="copy"> Nusxalash</button>
-              <button id="shotBtn" class="ghost" type="button" data-icon="image"> Rasm qilish</button>
+              <button id="copyBtn" class="ghost" type="button" data-icon="copy"> <span data-i18n="copy"></span></button>
+              <button id="shotBtn" class="ghost" type="button" data-icon="image"> <span data-i18n="shot"></span></button>
             </div>
           </div>
         </section>
-        <section class="panel"><h2>Boshqa valyutalarda</h2><div id="multi" class="multi"></div></section>
+        <section class="panel"><h2 data-i18n="multi"></h2><div id="multi" class="multi"></div></section>
       </div>
       <div>
-        <section class="panel"><h2>1 birlik necha so'm?</h2><div class="chart-wrap"><canvas id="chart"></canvas></div><p id="chartNote" class="status"></p></section>
-        <section class="panel"><h2>So'nggi hisoblashlar</h2><ul id="history"></ul><button id="clearBtn" class="ghost" type="button" data-icon="trash"> Tarixni tozalash</button></section>
+        <section class="panel"><h2 data-i18n="chartH"></h2><div class="chart-wrap"><canvas id="chart"></canvas></div><p id="chartNote" class="status"></p></section>
+        <section class="panel"><h2 data-i18n="histH"></h2><ul id="history"></ul><button id="clearBtn" class="ghost" type="button" data-icon="trash"> <span data-i18n="clear"></span></button></section>
       </div>
     </div>
     <section class="panel">
-      <h2>Kurslar jadvali</h2>
-      <label for="search">Qidirish</label>
-      <input type="text" id="search" placeholder="Masalan: dollar yoki EUR" autocomplete="off">
+      <h2 data-i18n="tableH"></h2>
+      <label for="search" data-i18n="search"></label>
+      <input type="text" id="search" data-ph="searchPh" autocomplete="off">
       <div class="table-wrap"><table>
-        <thead><tr><th>Kod</th><th>Nomi</th><th class="num">1 birlik = so'm</th></tr></thead>
+        <thead><tr><th data-i18n="thCode"></th><th data-i18n="thName"></th><th class="num" data-i18n="thRate"></th></tr></thead>
         <tbody id="tableBody"></tbody>
       </table></div>
-      <p class="status">Qatorni bossangiz, valyuta konvertorga tanlanadi.</p>
+      <p class="status" data-i18n="rowHint"></p>
     </section>
-    <p class="footer">Muallif: Ozodova Shodiyaxon</p>
+    <p class="footer" data-i18n="author"></p>
   </div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@zumer/snapdom@1/dist/snapdom.min.js"></script>
