@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16131f">
+  <link rel="icon" href="https://api.iconify.design/fluent-emoji-flat:currency-exchange.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/css-doodle@0/css-doodle.min.js" defer></script>
+  <title>Valyuta konvertori: so'm, dollar, yevro</title>
+  <meta name="description" content="So'm, dollar, yevro, rubl va boshqa 12 ta valyutani bir zumda hisoblang. Kurslar internetdan avtomatik yangilanadi.">
+  <meta property="og:title" content="Valyuta konvertori">
+  <meta property="og:description" content="12 ta valyuta, jonli kurslar, grafik va natijani rasm qilib yuklash.">
+</head>
+<body data-page="home">
+  <div class="blobs" aria-hidden="true"><css-doodle>
+    :doodle { @grid: 6x6 / 100vw 100vh; }
+    @shape: circle;
+    background: @pick(#b8a4ff, #8fe9c8, #ffc7a1, #ffa3c4, #9ad7ff);
+    transform: scale(@rand(.2, 1.1)) translate(@rand(-40%, 40%), @rand(-40%, 40%));
+    opacity: @rand(.25, .8);
+  </css-doodle></div>
+  <div class="wrap narrow">
+    <nav class="nav">
+      <span class="logo" data-emoji="currency-exchange">Kurs</span>
+      <button id="themeBtn" class="ghost" type="button"></button>
+    </nav>
+    <main class="hero">
+      <h1>Bugungi kurslar, bir qarashda</h1>
+      <p class="lead">So'm, dollar, yevro va boshqa valyutalarni bir zumda hisoblang.</p>
+      <a class="btn" href="converter.html" data-icon="swap">Konvertorni ochish</a>
+    </main>
+    <section class="ticker" aria-label="Joriy kurslar">
+      <div class="tick"><span data-emoji="flag-united-states">USD</span><b id="t-USD">—</b><small>so'm</small></div>
+      <div class="tick"><span data-emoji="flag-european-union">EUR</span><b id="t-EUR">—</b><small>so'm</small></div>
+      <div class="tick"><span data-emoji="flag-russia">RUB</span><b id="t-RUB">—</b><small>so'm</small></div>
+    </section>
+    <p id="tickerNote" class="status center">Kurslar yuklanmoqda…</p>
+    <section class="features">
+      <div class="panel"><h3 data-emoji="high-voltage"> Jonli kurslar</h3><p>Kurslar internetdan olinadi. Internet uzilsa, oxirgi saqlangan kurs ishlatiladi.</p></div>
+      <div class="panel"><h3 data-emoji="globe-showing-asia-australia"> <span id="count">12</span> ta valyuta</h3><p>So'm, dollar, yevro, rubl, tenge, yuan, lira va boshqalar.</p></div>
+      <div class="panel"><h3 data-emoji="camera"> Rasmga olish</h3><p>Hisob-kitob natijasini bitta bosish bilan rasm qilib yuklab oling.</p></div>
+    </section>
+    <section class="panel author">
+      <h2>Ozodova Shodiyaxon</h2>
+      <p class="muted">HTML, CSS, JavaScript, REST API, Chart.js</p>
+    </section>
+    <p class="footer">Kurslar: <a href="https://www.exchangerate-api.com" style="color:inherit">ExchangeRate-API</a></p>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
